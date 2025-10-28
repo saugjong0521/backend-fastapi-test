@@ -1,9 +1,10 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String, DateTime, Text
+from sqlalchemy.sql import func
 from database import Base
 
-class User(Base):
-    __tablename__ = "users"
+class Memo(Base):
+    __tablename__ = "memos"
     
     id = Column(Integer, primary_key=True, index=True)
-    name = Column(String(100))
-    email = Column(String(255), unique=True, index=True)
+    content = Column(Text, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
